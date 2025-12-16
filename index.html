@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mapa Interactivo de Diputados - Argentina</title>
+
+    <!-- Leaflet CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="map-container">
+      <!-- Map Div -->
+      <div id="map"></div>
+
+      <!-- Info Panel -->
+      <div id="info-panel">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <h1 id="panel-title" style="border: none; margin: 0">
+            Mapa interactivo
+          </h1>
+          <button
+            id="theme-toggle"
+            style="
+              background: none;
+              border: none;
+              cursor: pointer;
+              font-size: 1.5rem;
+            "
+          >
+            🌙
+          </button>
+        </div>
+        <hr
+          style="
+            border: 1px solid var(--accent-color);
+            width: 100%;
+            margin-bottom: 20px;
+          "
+        />
+
+        <div id="panel-content">
+          <p>Selecciona una provincia para ver sus diputados.</p>
+        </div>
+        <button id="back-button" class="back-button">
+          Volver al Mapa Nacional
+        </button>
+      </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+
+    <!-- Data Files -->
+    <script src="mapdata.js"></script>
+    <script src="deputies.js"></script>
+
+    <!-- Main Logic -->
+    <script src="script.js"></script>
+  </body>
+</html>
